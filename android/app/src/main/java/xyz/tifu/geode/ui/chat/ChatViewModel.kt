@@ -710,7 +710,10 @@ class ChatViewModel(private val app: GeodeApp) : ViewModel() {
         persist()
         val claim = held ?: _state.value.chatId?.let { ChatClaims.claim(it, ChatClaims.Side.PHONE) }
         val turn = ++answering
-        answerJob = viewModelScope.launch { agentAnswer(before, user, answer.id, turn) }.also { j ->
+        answerJob = viewModelScope.launch {
+            if (attached.isEmpty() && heard.isEmpty() && watched.isEmpty()) xyz.tifu.geode.models.Router.route(app, question)
+            agentAnswer(before, user, answer.id, turn)
+        }.also { j ->
             // given back once its answer is saved - or when it was stopped before it began (a newer question's stays):
             // queued behind its saves (persist() and changeSaved() only queue them), so the web chat, which may take
             // the chat then, loads what the phone wrote

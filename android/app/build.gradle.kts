@@ -68,6 +68,7 @@ android {
     }
 
     buildTypes {
+        getByName("debug") { applicationIdSuffix = ".mine" }
         release {
             signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
